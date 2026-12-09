@@ -1,0 +1,95 @@
+<div class="page-container">
+  <!-- Announcement Bar -->
+  <div class="promo-bar">
+    Your wishlist just got more affordable...!
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="#collections">Collections</a>
+      <a href="#engagement">Engagement</a>
+    </div>
+
+    <div class="brand">
+      <img src="SR-Logo.PNG" alt="SnithiRiya Logo" class="brand-logo" onerror="this.style.display='none'" />
+      <h1 class="logo">SNITHIRIYA</h1>
+    </div>
+
+    <div class="nav-icons">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <div class="cart-wrapper">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="cart-badge">{{ cartCount }}</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">New Collection 2026</span>
+      <h2 class="hero-title">Timeless Gold <br/>For Modern Icons.</h2>
+      <p class="hero-desc">
+        Handcrafted 18k & 22k gold pieces designed to be passed down through generations. Certified and ethically sourced.
+      </p>
+      <button class="hero-btn">Shop The Edit</button>
+    </div>
+    <div class="hero-image-wrapper">
+      <img 
+        src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=80" 
+        referrerpolicy="no-referrer" 
+        alt="Luxury Fine Jewelry" 
+        class="hero-img" 
+      />
+    </div>
+  </header>
+
+  <!-- Trust Strip -->
+  <section class="trust-bar">
+    <div class="trust-item">
+      <div class="trust-title">BIS Hallmarked</div>
+      <div class="trust-subtitle">100% Certified Purity</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-title">Insured Delivery</div>
+      <div class="trust-subtitle">Door-to-Door Transit Cover</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-title">Certified Gemstones</div>
+      <div class="trust-subtitle">GIA & IGI Verified</div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="collections" class="products-section">
+    <div class="section-header">
+      <div>
+        <h3 class="section-title">Curated Best Sellers</h3>
+        <p class="section-subtitle">Handcrafted Essentials</p>
+      </div>
+      <a href="#" class="view-all-link">View All</a>
+    </div>
+
+    <div class="product-grid">
+      @for (item of products; track item.id) {
+        <div class="product-card">
+          <div class="img-container">
+            <img [src]="item.image" [alt]="item.name" referrerpolicy="no-referrer" class="product-img" />
+            <button (click)="addToCart()" class="add-btn">Add to Bag</button>
+          </div>
+          <p class="product-material">{{ item.material }}</p>
+          <h4 class="product-name">{{ item.name }}</h4>
+          <p class="product-price">₹{{ item.price }}</p>
+        </div>
+      }
+    </div>
+  </section>
+</div>
